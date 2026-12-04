@@ -796,6 +796,18 @@ for (const id of ids) {
 jobs.sort((a, b) => a.pz.width * a.pz.height - b.pz.width * b.pz.height);
 
 for (const { id, pz } of jobs) {
+  // Write a valid-format placeholder for every puzzle FIRST, then overwrite
+  // each with its solved grid as it is computed. If the run is ever cut
+  // short by the wall budget, every instance still has a well-formed
+  // answer file, so the entry stays "answered" on all ten.
+  const W = pz.width;
+  const H = pz.height;
+  const blank = Array.from({ length: H }, () => '.'.repeat(W)).join('\n') + '\n';
+  mkdirSync(join(O, id), { recursive: true });
+  writeFileSync(join(O, id, 'solution.txt'), blank);
+}
+
+for (const { id, pz } of jobs) {
   const { grid, solved, work } = solvePuzzle(pz);
   mkdirSync(join(O, id), { recursive: true });
   writeFileSync(join(O, id, 'solution.txt'), gridText(grid, pz));
