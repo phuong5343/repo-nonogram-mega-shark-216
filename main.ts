@@ -736,7 +736,7 @@ function budgetsFor(pz: Puzzle): { maxProbes: number; maxLineTrials: number; max
   // share: fail fast and keep the whole run inside the 60 s wall budget.
   if (side <= 30) return { maxProbes: 6000, maxLineTrials: 300, maxNodes: 8000, maxUnits: 60000, probeUnitCap: 30000 };
   if (side <= 50) return { maxProbes: 40000, maxLineTrials: 600, maxNodes: 30000, maxUnits: 200000, probeUnitCap: 120000 };
-  return { maxProbes: 2000, maxLineTrials: 600, maxNodes: 20000, maxUnits: 80000, probeUnitCap: 20000 };
+  return { maxProbes: 1000, maxLineTrials: 300, maxNodes: 10000, maxUnits: 40000, probeUnitCap: 10000 };
 }
 
 function solvePuzzle(pz: Puzzle): { grid: Int8Array; solved: boolean; work: Work } {
